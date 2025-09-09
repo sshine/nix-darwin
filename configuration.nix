@@ -1,5 +1,14 @@
-{ pkgs, ... }: {
-  environment.systemPackages = [ pkgs.vim ];
+{ pkgs, determinate, configRev, ... }: {
+  # Add the Determinate nix-darwin module
+  imports = [
+    determinate.darwinModules.default
+  ];
+
+  # Let Determinate Nix handle Nix configuration
+  nix.enable = false;
+
+  # ...
+  system.configurationRevision = configRev;
 
   # Necessary for using flakes on this system.
   nix.settings.experimental-features = "nix-command flakes";
@@ -10,4 +19,10 @@
 
   # The platform the configuration will be used on.
   nixpkgs.hostPlatform = "aarch64-darwin";
+
+  # What to install
+  environment.systemPackages = [
+    pkgs.vim
+    pkgs.just
+  ];
 }
