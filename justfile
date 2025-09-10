@@ -2,4 +2,4 @@ list:
   @just --list
 
 switch:
-  sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake .#`uname -n`
+  sudo darwin-rebuild switch --flake .#$(uname -n)

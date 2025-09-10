@@ -20,9 +20,13 @@
   # The platform the configuration will be used on.
   nixpkgs.hostPlatform = "aarch64-darwin";
 
+  # Allow unfree packages
+  nixpkgs.config.allowUnfree = true;
+
   # What to install
   environment.systemPackages = [
     pkgs.vim
     pkgs.just
+    pkgs.claude-code
   ];
 }
