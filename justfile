@@ -2,4 +2,4 @@ list:
   @just --list
 
 switch:
-  sudo darwin-rebuild switch --flake .#$(uname -n)
+  sudo --preserve-env=SSH_AUTH_SOCK darwin-rebuild switch --flake .#$(uname -n)
