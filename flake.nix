@@ -35,6 +35,9 @@
     skillmgr.inputs.import-tree.follows = "import-tree";
     skillmgr.inputs.treefmt-nix.follows = "treefmt-nix";
 
+    truck-cli.url = "github:sshine/truck-cli";
+    truck-cli.inputs.nixpkgs.follows = "nixpkgs";
+
     bubblebox.url = "github:nix-tools/bubblebox";
     bubblebox.inputs.nixpkgs.follows = "nixpkgs";
   };
