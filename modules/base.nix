@@ -24,6 +24,8 @@
             "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
           ];
 
+          # Do not warn when evaluating a flake from a dirty Git worktree.
+          warn-dirty = false;
         };
 
         # Used for backwards compatibility, read `darwin-rebuild changelog` before you change!

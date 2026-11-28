@@ -8,6 +8,7 @@ switch:
   # (/var/root) instead of the invoking user's home. Resolve nix to an absolute
   # path so sudo does not need the invoking user's PATH.
   sudo -H --preserve-env=SSH_AUTH_SOCK "$(command -v nix)" \
+    --option warn-dirty false \
     --extra-experimental-features 'nix-command flakes' \
     run .#darwin-rebuild -- switch --flake .#sshine-m1
 
