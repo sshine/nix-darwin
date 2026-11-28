@@ -84,7 +84,7 @@ let
       # Personal tools
       inputs.walltime-rs.packages.${system}.default
       inputs.hashpinner.packages.${system}.default
-      inputs.skillmgr.packages.${system}.default
+      inputs.agency-manager.packages.${system}.default
     ];
 in
 {

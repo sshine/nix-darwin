@@ -32,11 +32,11 @@
     hashpinner.inputs.flake-parts.follows = "flake-parts";
     hashpinner.inputs.treefmt-nix.follows = "treefmt-nix";
 
-    skillmgr.url = "github:sshine/skillmgr";
-    skillmgr.inputs.nixpkgs.follows = "nixpkgs";
-    skillmgr.inputs.flake-parts.follows = "flake-parts";
-    skillmgr.inputs.import-tree.follows = "import-tree";
-    skillmgr.inputs.treefmt-nix.follows = "treefmt-nix";
+    agency-manager.url = "github:sshine/agency-manager";
+    agency-manager.inputs.nixpkgs.follows = "nixpkgs";
+    agency-manager.inputs.flake-parts.follows = "flake-parts";
+    agency-manager.inputs.import-tree.follows = "import-tree";
+    agency-manager.inputs.treefmt-nix.follows = "treefmt-nix";
 
     truck-cli.url = "github:sshine/truck-cli";
     truck-cli.inputs.nixpkgs.follows = "nixpkgs";
