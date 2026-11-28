@@ -1,20 +1,23 @@
-{ ... }:
+{ inputs, ... }:
 {
   darwinSystemModules = [
     (
       { lib, pkgs, ... }:
       let
-        # opencode prints its own completion script; build it from the same
+        system = pkgs.stdenv.hostPlatform.system;
+        opencode2 = inputs.llm-agents.packages.${system}.opencode2;
+
+        # opencode2 prints its own completion script; build it from the same
         # package that is installed so the completions follow the binary's
         # version instead of being copied into this file by hand.
-        opencodeCompletions = pkgs.runCommand "opencode-zsh-completions" { } ''
+        opencodeCompletions = pkgs.runCommand "opencode2-zsh-completions" { } ''
           mkdir -p $out/share/zsh/site-functions
           export HOME=$TMPDIR/home
           export XDG_CONFIG_HOME=$TMPDIR/config
           export XDG_DATA_HOME=$TMPDIR/data
           export XDG_CACHE_HOME=$TMPDIR/cache
           mkdir -p "$HOME" "$XDG_CONFIG_HOME" "$XDG_DATA_HOME" "$XDG_CACHE_HOME"
-          ${lib.getExe pkgs.opencode} --completions zsh \
+          ${lib.getExe opencode2} --completions zsh \
             > $out/share/zsh/site-functions/_opencode
         '';
       in
@@ -64,7 +67,7 @@
             autoload -Uz compinit
             fpath=(${opencodeCompletions}/share/zsh/site-functions $fpath)
             compinit
-            compdef _opencode opencode
+            compdef _opencode opencode2
 
             eval "$(${lib.getExe pkgs.just} --completions zsh)"
 

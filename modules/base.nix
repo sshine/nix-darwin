@@ -18,6 +18,12 @@
             config.primaryUser
           ];
 
+          # Numtide's cache carries llm-agents.nix builds such as opencode2.
+          extra-substituters = [ "https://cache.numtide.com" ];
+          extra-trusted-public-keys = [
+            "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
+          ];
+
         };
 
         # Used for backwards compatibility, read `darwin-rebuild changelog` before you change!

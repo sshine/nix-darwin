@@ -76,7 +76,6 @@ let
       ffmpeg
       hcloud-upload-image
       nix-index
-      opencode
       screen
       sops
       typst
