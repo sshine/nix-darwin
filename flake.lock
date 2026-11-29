@@ -19,11 +19,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795867680,
-        "narHash": "sha256-0elWVMA3S99FL+YPGNwonPLTjBCV80hECmYDgP9zyZ8=",
+        "lastModified": 1795947756,
+        "narHash": "sha256-o0xxu64EI3+wtiRBq3qTH0HmnALGz5wMAubzMunmZ9c=",
         "owner": "sshine",
         "repo": "agency-manager",
-        "rev": "a1a86288f0c1019a548c08c47831bc5e6d0303b6",
+        "rev": "bd8c932c483c04f8427ace688f22540cb40873a2",
         "type": "github"
       },
       "original": {
